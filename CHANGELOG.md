@@ -2,6 +2,15 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.0.2 — 2026-12-02
+
+### Fixed
+- Evidence packages and the capture user agent named the tool as `atproof 0.1.0`; they now carry
+  the real version, and a test keeps it in step with `pyproject.toml`.
+
+### Changed
+- CI runs on Linux, Windows and macOS and scans with vibeaudit.
+
 ## 1.0.1 — 2026-11-03
 
 ### Fixed
