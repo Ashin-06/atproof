@@ -174,3 +174,13 @@ def test_hostile_nesting_and_self_linking_node():
     node = cbor.encode({"l": fake, "e": []})
     r = mst.find({fake: node}, fake, "app.bsky.feed.post/x")
     assert r["status"] == "unproven" and "does not match its CID" in r["problems"][0]
+
+
+def test_version_matches_pyproject():
+    import pathlib
+    import tomllib
+
+    import atproof
+
+    meta = tomllib.loads((pathlib.Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8"))
+    assert atproof.__version__ == meta["project"]["version"]
